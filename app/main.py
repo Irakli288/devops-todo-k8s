@@ -23,6 +23,7 @@ def mongo_uri() -> str:
 
 def create_app(client=None) -> Flask:
     app = Flask(__name__)
+    app.json.ensure_ascii = False  # кириллица в ответах без \uXXXX
     client = client or MongoClient(mongo_uri(), serverSelectionTimeoutMS=3000)
     todos = client[os.getenv("MONGO_DB", "todo")]["todos"]
 
